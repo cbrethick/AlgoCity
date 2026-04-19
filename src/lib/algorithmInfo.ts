@@ -1,0 +1,107 @@
+import { AlgorithmInfo } from '@/types';
+
+export const ALGORITHM_INFO: AlgorithmInfo[] = [
+  {
+    id: 'dijkstra',
+    name: "Dijkstra's Algorithm",
+    paradigm: 'Greedy',
+    paradigmColor: '#ffaa00',
+    timeComplexity: 'O((V + E) log V)',
+    spaceComplexity: 'O(V)',
+    description:
+      'Always picks the unvisited node with the smallest known distance. Guaranteed shortest path for non-negative weights.',
+    realWorldUse: 'GPS navigation, network routing (OSPF), Google Maps',
+    prosCons: {
+      pros: ['Optimal for non-negative weights', 'Fast with priority queue', 'Widely used in practice'],
+      cons: ['Fails with negative edges', 'Not informed — explores all directions equally'],
+    },
+    pseudocode: [
+      'Initialize dist[src] = 0, all others = ∞',
+      'Push (0, src) into min-priority queue',
+      'While PQ not empty:',
+      '  (d, u) = PQ.pop()  ← GREEDY CHOICE',
+      '  If d > dist[u]: skip',
+      '  For each neighbor v of u:',
+      '    If dist[u] + w(u,v) < dist[v]:',
+      '      dist[v] = dist[u] + w(u,v)',
+      '      PQ.push(dist[v], v)',
+    ],
+  },
+  {
+    id: 'bellman-ford',
+    name: 'Bellman-Ford',
+    paradigm: 'Dynamic Programming',
+    paradigmColor: '#00f5ff',
+    timeComplexity: 'O(V × E)',
+    spaceComplexity: 'O(V)',
+    description:
+      'Builds optimal sub-solutions iteratively. Relaxes all edges V−1 times using DP recurrence: dist[v] = min(dist[v], dist[u] + w).',
+    realWorldUse: 'BGP routing protocol, currency arbitrage detection, networks with negative weights',
+    prosCons: {
+      pros: ['Handles negative edge weights', 'Detects negative cycles', 'Simple DP recurrence'],
+      cons: ['Slower than Dijkstra: O(VE)', 'Not suitable for large sparse graphs'],
+    },
+    pseudocode: [
+      'Initialize dist[src] = 0, all others = ∞',
+      'For i = 1 to V−1:  ← DP ITERATIONS',
+      '  For each edge (u, v, w):',
+      '    ← OPTIMAL SUBSTRUCTURE:',
+      '    If dist[u] + w < dist[v]:',
+      '      dist[v] = dist[u] + w  ← RELAX',
+      'For each edge: check negative cycle',
+    ],
+  },
+  {
+    id: 'divide-conquer',
+    name: 'Bidirectional BFS',
+    paradigm: 'Divide & Conquer',
+    paradigmColor: '#39ff14',
+    timeComplexity: 'O(b^(d/2))',
+    spaceComplexity: 'O(b^(d/2))',
+    description:
+      'Divides the problem: search simultaneously from source AND destination. Conquers when frontiers meet at a midpoint.',
+    realWorldUse: 'Social network "degrees of separation", web crawling, game AI pathfinding',
+    prosCons: {
+      pros: ['Exponentially faster: O(b^(d/2)) vs O(b^d)', 'Great for large unweighted graphs'],
+      cons: ['Complex termination condition', 'Path reconstruction is tricky'],
+    },
+    pseudocode: [
+      '← DIVIDE:',
+      'frontierA = {source}',
+      'frontierB = {target}',
+      '← CONQUER (alternate):',
+      'Expand frontierA one level',
+      'If frontierA ∩ frontierB ≠ ∅: STOP',
+      'Expand frontierB one level',
+      'If frontierA ∩ frontierB ≠ ∅: STOP',
+      '← MERGE: reconstruct path via midpoint',
+    ],
+  },
+  {
+    id: 'astar',
+    name: 'A* Search',
+    paradigm: 'Informed Heuristic',
+    paradigmColor: '#bf5fff',
+    timeComplexity: 'O(E log V)',
+    spaceComplexity: 'O(V)',
+    description:
+      'Uses f(n) = g(n) + h(n) where h is Manhattan distance heuristic. Best of Dijkstra + Greedy BFS combined.',
+    realWorldUse: 'Video game pathfinding, robotics, real-time strategy AI, self-driving cars',
+    prosCons: {
+      pros: ['Optimal + complete with admissible heuristic', 'Much faster than Dijkstra in practice'],
+      cons: ['Heuristic quality matters greatly', 'Memory intensive with poor heuristics'],
+    },
+    pseudocode: [
+      'f(n) = g(n) + h(n)  ← KEY FORMULA',
+      'g(n) = cost from start',
+      'h(n) = Manhattan distance to end',
+      'Initialize openSet = {source}',
+      'While openSet not empty:',
+      '  curr = node with min f(n)',
+      '  If curr == target: reconstruct path',
+      '  For each neighbor n:',
+      '    tentative_g = g(curr) + w(curr,n)',
+      '    If tentative_g < g(n): update + enqueue',
+    ],
+  },
+];

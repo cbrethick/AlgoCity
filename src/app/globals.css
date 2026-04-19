@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-cyan: #00d1ff;
+  --neon-amber: #f59e0b;
+  --neon-green: #10b981;
+  --neon-red: #ef4444;
+  --neon-purple: #8b5cf6;
+  --dark-base: #03050a;
+  --dark-grid: #080c16;
+  --dark-panel: #0c1222;
+  --dark-border: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: 'Crimson Pro', serif;
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(12, 18, 34, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dark-border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Range input styling */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--dark-border);
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  border: 2px solid var(--dark-panel);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 209, 255, 0.3);
+}
+
+/* Grid cell transitions */
+.grid-cell-transition {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animations */
+@keyframes nodeVisit {
+  0% { transform: scale(0.3); opacity: 0; border-radius: 50%; }
+  50% { transform: scale(1.1); border-radius: 20%; }
+  100% { transform: scale(1); opacity: 1; border-radius: 0; }
+}
+
+@keyframes pathReveal {
+  0% { transform: scale(0.5); opacity: 0; filter: brightness(2); }
+  100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+}
+
+/* Grid background pattern */
+.city-grid-bg {
+  background-image: 
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.subtle-scanline {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 209, 255, 0.02) 50%,
+    transparent 100%
+  );
+  background-size: 100% 4px;
+}
+
+/* Neon utilities */
+.neon-glow-cyan { box-shadow: 0 0 15px rgba(0, 209, 255, 0.3); }
+.neon-glow-amber { box-shadow: 0 0 15px rgba(245, 158, 11, 0.3); }
+
+::selection {
+  background: rgba(0, 209, 255, 0.25);
+  color: white;
+}
