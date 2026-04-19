@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
+import { X, Database, Zap } from 'lucide-react';
 import { ALGORITHM_INFO } from '@/lib/algorithmInfo';
 
 interface CompareResult {

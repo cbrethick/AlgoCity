@@ -325,7 +325,7 @@ export function divideAndConquer(
     phase++;
     // Expand from A
     const nextA = new Set<string>();
-    for (const currId of frontierA) {
+    for (const currId of Array.from(frontierA)) {
       const curr = nodeMap.get(currId)!;
       steps.push({
         nodeId: currId,
@@ -357,7 +357,7 @@ export function divideAndConquer(
 
     // Expand from B
     const nextB = new Set<string>();
-    for (const currId of frontierB) {
+    for (const currId of Array.from(frontierB)) {
       const curr = nodeMap.get(currId)!;
       steps.push({
         nodeId: currId,

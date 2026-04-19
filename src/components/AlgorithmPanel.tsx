@@ -86,7 +86,7 @@ export default function AlgorithmPanel({
               </div>
             )}
             <div className="text-xs text-slate-300 font-sans leading-relaxed italic">
-              "{currentStep.description}"
+              &quot;{currentStep.description}&quot;
             </div>
           </motion.div>
         )}
